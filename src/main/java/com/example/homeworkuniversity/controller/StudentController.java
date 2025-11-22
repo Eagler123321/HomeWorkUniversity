@@ -20,14 +20,14 @@ public class StudentController {
 
     @PostMapping
     @Operation(summary = "Creating student")
-    public ResponseEntity<StudentDto> createStudent(@RequestBody StudentDto studentCreateDto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.createStudent(studentCreateDto));
+    public StudentDto createStudent(@RequestBody StudentDto studentCreateDto) {
+        return studentService.createStudent(studentCreateDto);
     }
     @PostMapping("/{id}")
     @Operation(summary = "Updating student")
-    public ResponseEntity<StudentDto> updateStudentById(@RequestBody StudentDto studentCreateDto,
+    public StudentDto updateStudentById(@RequestBody StudentDto studentCreateDto,
                                                         @PathVariable Long id){
-        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.updateStudentById(studentCreateDto, id));
+        return studentService.updateStudentById(studentCreateDto, id);
     }
     @DeleteMapping("/{id}")
     @Operation(summary = "Deleting student")
