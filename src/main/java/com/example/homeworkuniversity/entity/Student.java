@@ -17,27 +17,4 @@ public class Student {
     @ManyToOne
     private Group studentGroup;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getSurname() {
-        return surname;
-    }
-
-    public void setSurname(String surname) {
-        this.surname = surname;
-    }
-
-    public Group getStudentGroup() {
-        return studentGroup;
-    }
-
-    public void setStudentGroup(Group group) {
-        this.studentGroup = group;
-    }
 }
