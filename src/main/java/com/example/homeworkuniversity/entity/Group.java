@@ -1,13 +1,18 @@
 package com.example.homeworkuniversity.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
-
-@Entity
-@Table(name = "student_group")
 @Data
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Table(name = "student_group")
 public class Group {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
