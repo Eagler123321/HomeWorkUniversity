@@ -1,7 +1,6 @@
 package com.example.homeworkuniversity.controller;
 
 import com.example.homeworkuniversity.dto.GroupDto;
-import com.example.homeworkuniversity.entity.Group;
 import com.example.homeworkuniversity.service.studentGroup.GroupServiceImpl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.hamcrest.CoreMatchers;
@@ -40,12 +39,10 @@ public class GroupControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    private Group group;
     private GroupDto groupDto;
 
     @BeforeEach
     public void init(){
-        group = Group.builder().number(3).build();
         groupDto = GroupDto.builder().number(2).build();
     }
 
