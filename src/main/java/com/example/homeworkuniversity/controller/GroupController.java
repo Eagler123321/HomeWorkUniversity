@@ -5,6 +5,8 @@ import com.example.homeworkuniversity.service.studentGroup.GroupService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,8 +21,8 @@ public class GroupController {
 
     @PostMapping
     @Operation(summary = "Creating group")
-    public GroupDto createGroup(@RequestBody GroupDto groupDto) {
-        return groupService.createGroup(groupDto);
+    public ResponseEntity<GroupDto> createGroup(@RequestBody GroupDto groupDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(groupService.createGroup(groupDto));
     }
     @PostMapping("/{id}")
     @Operation(summary = "Updating group")
