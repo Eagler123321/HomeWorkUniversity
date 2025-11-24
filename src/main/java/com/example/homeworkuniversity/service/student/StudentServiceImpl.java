@@ -10,8 +10,6 @@ import com.example.homeworkuniversity.repository.StudentRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,13 +20,17 @@ import static java.util.stream.Collectors.toList;
 @Slf4j
 public class StudentServiceImpl implements StudentService {
     private static final Logger logger
-            = LoggerFactory.getLogger(Example.class);
-    @Autowired
-    private StudentRepository studentRepository;
-    @Autowired
-    private GroupRepository groupRepository;
-    @Autowired
-    private StudentMapper studentMapper;
+            = LoggerFactory.getLogger(StudentServiceImpl.class);
+
+    private final StudentRepository studentRepository;
+    private final GroupRepository groupRepository;
+    private final StudentMapper studentMapper;
+
+    public StudentServiceImpl(StudentRepository studentRepository, GroupRepository groupRepository, StudentMapper studentMapper) {
+        this.studentRepository = studentRepository;
+        this.groupRepository = groupRepository;
+        this.studentMapper = studentMapper;
+    }
 
     @Override
     public StudentDto createStudent(StudentDto studentDto){

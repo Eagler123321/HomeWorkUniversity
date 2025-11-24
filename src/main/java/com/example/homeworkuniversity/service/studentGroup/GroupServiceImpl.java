@@ -7,8 +7,6 @@ import com.example.homeworkuniversity.repository.GroupRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,12 +17,15 @@ import static java.util.stream.Collectors.toList;
 @Slf4j
 public class GroupServiceImpl implements GroupService {
     private static final Logger logger
-            = LoggerFactory.getLogger(Example.class);
+            = LoggerFactory.getLogger(GroupServiceImpl.class);
 
-    @Autowired
-    private GroupRepository groupRepository;
-    @Autowired
-    private GroupMapper groupMapper;
+    private final GroupRepository groupRepository;
+    private final GroupMapper groupMapper;
+
+    public GroupServiceImpl(GroupRepository groupRepository, GroupMapper groupMapper) {
+        this.groupRepository = groupRepository;
+        this.groupMapper = groupMapper;
+    }
 
 
     @Override
