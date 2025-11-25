@@ -22,10 +22,13 @@ public class GroupRepositoryTest {
     @Autowired
     private StudentRepository studentRepository;
 
+    private final Integer number = 10;
+    private final Integer number2 = 20;
+    private final String surname = "Поспелов";
     // POST
     @Test
     public void GroupRepository_SaveAll_ReturnSavedGroup(){
-        Group group = Group.builder().number(3).build();
+        Group group = Group.builder().number(number).build();
 
         Group savedGroup = groupRepository.save(group);
 
@@ -35,52 +38,48 @@ public class GroupRepositoryTest {
     // GET
     @Test
     public void GroupRepository_GetAll_ReturnsMoreThanOneGroups(){
-        Group group1 = Group.builder().number(1).build();
-        Group group2 = Group.builder().number(2).build();
+        Group group1 = Group.builder().number(number).build();
+        Group group2 = Group.builder().number(number2).build();
 
         groupRepository.save(group1);
         groupRepository.save(group2);
 
-        List<Group> groups = groupRepository.findAll();
+        List<Group> foundGroup = groupRepository.findAll();
 
-        assertThat(groups).isNotNull();
-        assertThat(groups.size()).isEqualTo(2);
+        assertThat(foundGroup).isNotNull();
+        assertThat(foundGroup.size()).isEqualTo(2);
     }
     @Test
     public void GroupRepository_FindById_ReturnsMoreThanOneGroups(){
-        Group group = Group.builder().number(1).build();
+        Group group = Group.builder().number(number).build();
 
         Group savedGroup = groupRepository.save(group);
 
-        Group groups = groupRepository.findById(savedGroup.getId())
+        Group foundGroup = groupRepository.findById(savedGroup.getId())
                 .orElseThrow(() -> new RuntimeException("Group not found with id: " + group.getId()));
 
-        assertThat(groups).isNotNull();
+        assertThat(foundGroup).isNotNull();
     }
     // UPDATE
     @Test
-    public void GroupRepository_UpdateGroup_ReturnPokemonNotNull(){
-        Group group = Group.builder()
-                .number(1)
-                .build();
+    public void GroupRepository_UpdateGroup_ReturnGroupNotNull(){
+        Group group = Group.builder().number(number).build();
+
         Group savedGroup = groupRepository.save(group);
 
-        Student student = Student.builder()
-                .surname("Поспелов")
-                .studentGroup(savedGroup)
-                .build();
+        Student student = Student.builder().surname(surname).studentGroup(savedGroup).build();
         Student savedStudent = studentRepository.save(student);
-
-        savedGroup.setNumber(2);
+        
+        savedGroup.setNumber(number2);
         savedGroup.setStudentList(new ArrayList<>(List.of(savedStudent)));
         
 
         Group updatedGroup = groupRepository.save(savedGroup);
 
         assertThat(updatedGroup).isNotNull();
-        assertThat(updatedGroup.getNumber()).isEqualTo(2);
+        assertThat(updatedGroup.getNumber()).isEqualTo(number2);
         assertThat(updatedGroup.getStudentList()).hasSize(1);
-        assertThat(updatedGroup.getStudentList().get(0).getSurname()).isEqualTo("Поспелов");
+        assertThat(updatedGroup.getStudentList().get(0).getSurname()).isEqualTo(surname);
     }
     // DELETE
     @Test
