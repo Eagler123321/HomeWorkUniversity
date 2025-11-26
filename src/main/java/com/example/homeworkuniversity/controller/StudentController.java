@@ -20,8 +20,8 @@ public class StudentController {
 
     @PostMapping
     @Operation(summary = "Creating student")
-    public StudentDto createStudent(@RequestBody StudentDto studentCreateDto) {
-        return studentService.createStudent(studentCreateDto);
+    public ResponseEntity<StudentDto> createStudent(@RequestBody StudentDto studentCreateDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentService.createStudent(studentCreateDto));
     }
     @PostMapping("/{id}")
     @Operation(summary = "Updating student")
