@@ -2,6 +2,7 @@ package com.example.homeworkuniversity.repository;
 
 import com.example.homeworkuniversity.entity.Group;
 import com.example.homeworkuniversity.entity.Student;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jdbc.EmbeddedDatabaseConnection;
@@ -25,11 +26,16 @@ public class GroupRepositoryTest {
     private final Integer number = 10;
     private final Integer number2 = 20;
     private final String surname = "Поспелов";
+    private Group group;
+    private Group group2;
+    @BeforeEach
+    public void init(){
+        group = Group.builder().number(number).build();
+        group2 = Group.builder().number(number2).build();
+    }
     // POST
     @Test
     public void GroupRepository_SaveAll_ReturnSavedGroup(){
-        Group group = Group.builder().number(number).build();
-
         Group savedGroup = groupRepository.save(group);
 
         assertThat(savedGroup).isNotNull();
@@ -38,10 +44,8 @@ public class GroupRepositoryTest {
     // GET
     @Test
     public void GroupRepository_GetAll_ReturnsMoreThanOneGroups(){
-        Group group1 = Group.builder().number(number).build();
-        Group group2 = Group.builder().number(number2).build();
 
-        groupRepository.save(group1);
+        groupRepository.save(group);
         groupRepository.save(group2);
 
         List<Group> foundGroup = groupRepository.findAll();
@@ -51,8 +55,6 @@ public class GroupRepositoryTest {
     }
     @Test
     public void GroupRepository_FindById_ReturnsMoreThanOneGroups(){
-        Group group = Group.builder().number(number).build();
-
         Group savedGroup = groupRepository.save(group);
 
         Group foundGroup = groupRepository.findById(savedGroup.getId())
@@ -63,8 +65,6 @@ public class GroupRepositoryTest {
     // UPDATE
     @Test
     public void GroupRepository_UpdateGroup_ReturnGroupNotNull(){
-        Group group = Group.builder().number(number).build();
-
         Group savedGroup = groupRepository.save(group);
 
         Student student = Student.builder().surname(surname).studentGroup(savedGroup).build();
@@ -84,11 +84,7 @@ public class GroupRepositoryTest {
     // DELETE
     @Test
     public void GroupRepository_DeleteGroupById_ReturnPokemonNotNull(){
-        Group group = Group.builder()
-                .number(1)
-                .build();
         Group savedGroup = groupRepository.save(group);
-
         
         groupRepository.deleteById(savedGroup.getId());
         Optional<Group> returnGroup = groupRepository.findById(savedGroup.getId());

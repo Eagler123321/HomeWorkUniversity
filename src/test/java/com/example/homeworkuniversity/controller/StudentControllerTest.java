@@ -43,10 +43,11 @@ public class StudentControllerTest {
 
     private StudentDto studentDto;
 
+    private final Long studentId = 1L;
+    private final String surname = "Поспелов";
     @BeforeEach
     public void init(){
-        Long studentId = 1L;
-        studentDto = StudentDto.builder().surname("Поспелов").studentGroupId(studentId).build();
+        studentDto = StudentDto.builder().studentGroupId(studentId).surname(surname).studentGroupId(studentId).build();
     }
     @Test
     public void StudentController_CreateStudent_ReturnCreated() throws Exception{
@@ -78,7 +79,6 @@ public class StudentControllerTest {
     }
     @Test
     public void StudentController_GetStudentById_ReturnReceivedStudent() throws Exception{
-        Long studentId = 1L;
         when(studentServiceImpl.getStudentById(studentId)).thenReturn(studentDto);
 
         ResultActions response = mockMvc.perform(get("/students/{id}", studentId)
@@ -90,7 +90,6 @@ public class StudentControllerTest {
     }
     @Test
     public void StudentController_UpdateStudent_ReturnStudentDto() throws Exception {
-        Long studentId = 1L;
         when(studentServiceImpl.updateStudentById(studentDto, studentId))
                 .thenReturn(studentDto);
 
@@ -105,7 +104,6 @@ public class StudentControllerTest {
     }
     @Test
     public void StudentController_DeleteStudent_ReturnString() throws Exception{
-        Long studentId = 1L;
         doNothing().when(studentServiceImpl).deleteStudentById(studentId);
 
         ResultActions response = mockMvc.perform(delete("/students/{id}", studentId)

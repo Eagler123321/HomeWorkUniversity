@@ -2,6 +2,7 @@ package com.example.homeworkuniversity.repository;
 
 import com.example.homeworkuniversity.entity.Group;
 import com.example.homeworkuniversity.entity.Student;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.jdbc.EmbeddedDatabaseConnection;
@@ -26,12 +27,22 @@ public class StudentRepositoryTest {
     private final Long studentId = 1L;
     private final Integer number = 10;
     private final Integer number2 = 20;
+    private Group group;
+    private Group group2;
+    private Student student;
+    private Student student2;
+
+    @BeforeEach
+    public void init(){
+        group = Group.builder().number(number).build();
+        group2 = Group.builder().number(number2).build();
+        student = Student.builder().surname(surname).studentGroup(group).build();
+        student2 = Student.builder().surname(surname2).studentGroup(group2).build();
+
+    }
     // POST
     @Test
     public void StudentRepository_SaveAll_ReturnSavedStudent(){
-        Group group = Group.builder().number(number).build();
-        Student student = Student.builder().surname(surname).studentGroup(group).build();
-
         Student savedStudent = studentRepository.save(student);
 
         assertThat(savedStudent).isNotNull();
@@ -40,11 +51,6 @@ public class StudentRepositoryTest {
     // GET
     @Test
     public void StudentRepository_GetAll_ReturnsMoreThanOneStudents(){
-        Group group = Group.builder().number(number).build();
-        Group group2 = Group.builder().number(number2).build();
-        Student student = Student.builder().surname(surname).studentGroup(group).build();
-        Student student2 = Student.builder().surname(surname2).studentGroup(group2).build();
-        
         groupRepository.save(group);
         groupRepository.save(group2);
         studentRepository.save(student);
@@ -57,9 +63,6 @@ public class StudentRepositoryTest {
     }
     @Test
     public void StudentRepository_FindById_ReturnsMoreThanOneStudents(){
-        Group group = Group.builder().number(1).build();
-        Student student = Student.builder().surname(surname).studentGroup(group).build();
-
         Student savedStudent = studentRepository.save(student);
 
         Student foundGroup = studentRepository.findById(savedStudent.getId())
@@ -70,20 +73,12 @@ public class StudentRepositoryTest {
     // UPDATE
     @Test
     public void StudentRepository_UpdateStudent_ReturnStudentNotNull(){
-        Group group = Group.builder()
-                .number(number)
-                .build();
         Group savedGroup = groupRepository.save(group);
 
-        Student student = Student.builder()
-                .surname(surname)
-                .studentGroup(savedGroup)
-                .build();
         Student savedStudent = studentRepository.save(student);
 
         savedGroup.setNumber(number2);
         savedGroup.setStudentList(new ArrayList<>(List.of(savedStudent)));
-
 
         Group updatedGroup = groupRepository.save(savedGroup);
 
@@ -95,12 +90,8 @@ public class StudentRepositoryTest {
     // DELETE
     @Test
     public void StudentRepository_DeleteStudentById_ReturnStudentNotNull(){
-        Group group = Group.builder()
-                .number(number)
-                .build();
         Group savedGroup = groupRepository.save(group);
-
-
+        
         groupRepository.deleteById(savedGroup.getId());
         Optional<Group> returnGroup = groupRepository.findById(savedGroup.getId());
 

@@ -4,6 +4,7 @@ import com.example.homeworkuniversity.dto.GroupDto;
 import com.example.homeworkuniversity.entity.Group;
 import com.example.homeworkuniversity.mapper.GroupMapper;
 import com.example.homeworkuniversity.repository.GroupRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -30,15 +31,27 @@ public class GroupServiceImplTest {
     @Mock
     private GroupMapper groupMapper;
 
+    private final Long groupId = 1L;
+    private final Long groupId2 = 2L;
 
+    private final Integer number = 10;
+    private final Integer number2 = 20;
+
+    private Group group;
+    private Group group2;
+
+    private GroupDto groupDto;
+    private GroupDto groupDto2;
+
+    @BeforeEach
+    public void init(){
+        group = Group.builder().id(groupId).number(number).build();
+        group2 = Group.builder().id(groupId2).number(number2).build();
+        groupDto = GroupDto.builder().id(groupId).number(number).build();
+        groupDto2 = GroupDto.builder().id(groupId2).number(number2).build();
+    }
     @Test
     public void GroupService_CreateGroup_ReturnsGroupDto(){
-        Group group = Group.builder()
-                .number(1)
-                .build();
-        GroupDto groupDto = GroupDto.builder()
-                .number(1)
-                .build();
         when(groupMapper.toEntity(groupDto)).thenReturn(group);
         when(groupRepository.save(any(Group.class))).thenReturn(group);
         when(groupMapper.toDto(group)).thenReturn(groupDto);
@@ -46,15 +59,10 @@ public class GroupServiceImplTest {
         GroupDto savedGroup = groupServiceImpl.createGroup(groupDto);
 
         assertThat(savedGroup).isNotNull();
-        assertThat(savedGroup.getNumber()).isEqualTo(1);
+        assertThat(savedGroup.getNumber()).isEqualTo(10);
     }
     @Test
     public void GroupService_DeleteGroup_ReturnsGroupDto(){
-        Long groupId = 1L;
-        Group group = Group.builder()
-                .number(1)
-                .build();
-
         when(groupRepository.getReferenceById(groupId)).thenReturn(group);
 
         groupServiceImpl.deleteGroup(groupId);
@@ -63,51 +71,30 @@ public class GroupServiceImplTest {
     }
     @Test
     public void GroupService_GetGroupById_ReturnsGroupDto() {
-        Long groupId = 1L;
-        Group group = Group.builder()
-                .number(1)
-                .build();
-        GroupDto groupDto = GroupDto.builder()
-                .number(1)
-                .build();
-
         when(groupRepository.getReferenceById(groupId)).thenReturn(group);
         when(groupMapper.toDto(any(Group.class))).thenReturn(groupDto);
 
         GroupDto savedGroup = groupServiceImpl.getGroupById(groupId);
 
         assertThat(savedGroup).isNotNull();
-        assertThat(savedGroup.getNumber()).isEqualTo(1);
+        assertThat(savedGroup.getNumber()).isEqualTo(10);
     }
     @Test
     public void getGroups(){
-        Group group1 = Group.builder().number(1).build();
-        Group group2 = Group.builder().number(2).build();
-        List<Group> groups = Arrays.asList(group1, group2);
-
-        GroupDto groupDto1 = GroupDto.builder().number(1).build();
-        GroupDto groupDto2 = GroupDto.builder().number(2).build();
+        List<Group> groups = Arrays.asList(group, group2);
 
         when(groupRepository.findAll()).thenReturn(groups);
-        when(groupMapper.toDto(group1)).thenReturn(groupDto1);
+        when(groupMapper.toDto(group)).thenReturn(groupDto);
         when(groupMapper.toDto(group2)).thenReturn(groupDto2);
 
         List<GroupDto> result = groupServiceImpl.getGroups();
 
         assertThat(result).isNotNull();
         assertThat(result).hasSize(2);
-        assertThat(result).containsExactlyInAnyOrder(groupDto1, groupDto2);
+        assertThat(result).containsExactlyInAnyOrder(groupDto, groupDto2);
     }
     @Test
     public void GroupService_UpdateGroup_ReturnsGroupDto(){
-        Long groupId = 1L;
-        Group group = Group.builder()
-                .number(1)
-                .build();
-        GroupDto groupDto = GroupDto.builder()
-                .number(1)
-                .build();
-
         when(groupRepository.findById(groupId)).thenReturn(Optional.of(group));
         when(groupRepository.save(Mockito.any(Group.class))).thenReturn(group);
         when(groupMapper.toDto(any(Group.class))).thenReturn(groupDto);

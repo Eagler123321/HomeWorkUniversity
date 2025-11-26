@@ -41,9 +41,13 @@ public class GroupControllerTest {
 
     private GroupDto groupDto;
 
+    private final Long groupId = 1L;
+
+    private final Integer number = 2;
+
     @BeforeEach
     public void init(){
-        groupDto = GroupDto.builder().number(2).build();
+        groupDto = GroupDto.builder().id(groupId).number(number).build();
     }
 
     @Test
@@ -74,7 +78,6 @@ public class GroupControllerTest {
     }
     @Test
     public void GroupController_GetGroupById_ReturnReceivedGroup() throws Exception{
-        Long groupId = 1L;
         when(groupServiceImpl.getGroupById(groupId)).thenReturn(groupDto);
 
         ResultActions response = mockMvc.perform(get("/groups/{id}", groupId)
@@ -86,7 +89,6 @@ public class GroupControllerTest {
     }
     @Test
     public void GroupController_UpdateGroup_ReturnGroupDto() throws Exception {
-        Long groupId = 1L;
         when(groupServiceImpl.updateGroupById(groupDto, groupId))
                 .thenReturn(groupDto);
 
@@ -99,7 +101,6 @@ public class GroupControllerTest {
     }
     @Test
     public void GroupController_DeleteGroup_ReturnString() throws Exception{
-        Long groupId = 1L;
         doNothing().when(groupServiceImpl).deleteGroup(groupId);
 
         ResultActions response = mockMvc.perform(delete("/groups/{id}", groupId)
